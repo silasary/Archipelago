@@ -1,9 +1,12 @@
 from __future__ import annotations
+
+from NetUtils import JSONMessagePart
 from .Items import item_data_table
 import dataclasses
 from typing import Any, Dict, Tuple
+from typing_extensions import override
 from BaseClasses import CollectionState
-from rule_builder.rules import CanReachRegion, False_, Has, Rule, True_
+from rule_builder.rules import CanReachRegion, False_, Has, NestedRule, Rule, True_
 
 @dataclasses.dataclass()
 class HasCategoryRule(Rule[Any], game="Final Fantasy 12 Open World"):
@@ -20,6 +23,10 @@ class HasCategoryRule(Rule[Any], game="Final Fantasy 12 Open World"):
             caching_enabled=getattr(world, "rule_caching_enabled", False),
         )
 
+    @override
+    def __str__(self) -> str:
+        return f"HasCategoryRule({self.category}, {self.count})"
+
     class Resolved(Rule.Resolved):
         category: str
         item_names: tuple[str, ...]
@@ -30,6 +37,9 @@ class HasCategoryRule(Rule[Any], game="Final Fantasy 12 Open World"):
 
         def item_dependencies(self) -> dict[str, set[int]]:
             return {item_name: {id(self)} for item_name in self.item_names}
+
+        def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
+            return super().explain_json(state)
 
 @dataclasses.dataclass()
 class HasTraitRule(Rule[Any], game="Final Fantasy 12 Open World"):
@@ -46,6 +56,10 @@ class HasTraitRule(Rule[Any], game="Final Fantasy 12 Open World"):
             caching_enabled=getattr(world, "rule_caching_enabled", False),
         )
 
+    @override
+    def __str__(self) -> str:
+        return f"HasTraitRule({self.trait}, {self.count})"
+
     class Resolved(Rule.Resolved):
         trait: str
         item_names: tuple[str, ...]
@@ -58,14 +72,12 @@ class HasTraitRule(Rule[Any], game="Final Fantasy 12 Open World"):
             return {item_name: {id(self)} for item_name in self.item_names}
 
 @dataclasses.dataclass(init=False)
-class AtLeastRule(Rule[Any], game="Final Fantasy 12 Open World"):
+class AtLeastRule(NestedRule[Any], game="Final Fantasy 12 Open World"):
     count: int
-    children: tuple[Rule[Any], ...]
 
     def __init__(self, count: int, *children: Rule[Any]):
-        super().__init__()
+        super().__init__(*children)
         self.count = count
-        self.children = children
 
     def _instantiate(self, world):
         resolved_children = tuple(child.resolve(world) for child in self.children)
