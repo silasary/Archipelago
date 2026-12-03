@@ -40,7 +40,19 @@ class HasCategoryRule(Rule[Any], game="Final Fantasy 12 Open World"):
             return {item_name: {id(self)} for item_name in self.item_names}
 
         def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
-            return super().explain_json(state)
+            messages: list[JSONMessagePart] = [{"text": "At Least "}]
+            if state is None:
+                messages.append({"type": "color", "color": "cyan", "text": str(self.count)})
+            else:
+                has = state.count_from_list(self.item_names, self.player)
+                if has >= self.count:
+                    messages.append({"type": "color", "color": "green", "text": f"{has}/{self.count}"})
+                else:
+                    messages.append({"type": "color", "color": "salmon", "text": f"{has}/{self.count}"})
+
+            messages.append({"type": "color", "color": "cyan", "text": f" {self.category}"})
+            messages.append({"text": " items"})
+            return messages
 
 @dataclasses.dataclass()
 class HasTraitRule(Rule[Any], game="Final Fantasy 12 Open World"):
@@ -72,9 +84,25 @@ class HasTraitRule(Rule[Any], game="Final Fantasy 12 Open World"):
         def item_dependencies(self) -> dict[str, set[int]]:
             return {item_name: {id(self)} for item_name in self.item_names}
 
+        def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
+            messages: list[JSONMessagePart] = [{"text": "At Least "}]
+            if state is None:
+                messages.append({"type": "color", "color": "cyan", "text": str(self.count)})
+            else:
+                has = state.count_from_list(self.item_names, self.player)
+                if has >= self.count:
+                    messages.append({"type": "color", "color": "green", "text": f"{has}/{self.count}"})
+                else:
+                    messages.append({"type": "color", "color": "salmon", "text": f"{has}/{self.count}"})
+
+            messages.append({"type": "color", "color": "cyan", "text": f" {self.trait}"})
+            messages.append({"text": " items"})
+            return messages
+
 if version_tuple >= (0, 6, 8):
     from rule_builder import AtLeast
 else:
+    # this can be cleaned up when you rebase onto 0.6.8, but I'm not doing that in this PR
     @dataclasses.dataclass(init=False)
     class AtLeast(NestedRule[Any], game="Final Fantasy 12 Open World"):
         count: int

@@ -2,6 +2,7 @@ import dataclasses
 from typing import Any, ClassVar, List
 
 from BaseClasses import CollectionState
+from NetUtils import JSONMessagePart
 from rule_builder.rules import Rule
 from .Items import item_data_table
 
@@ -77,3 +78,11 @@ class DifficultyAccessRule(Rule[Any], game="Final Fantasy 12 Open World"):
 
         def __str__(self) -> str:
             return f"Difficulty {self.difficulty} access"
+
+        def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
+            # This could be done better, but it'd need refactoring
+            if state is None:
+                return [{"text": f"Difficulty {self.difficulty}"}]
+            if self._evaluate(state):
+                return [{"text": f"Difficulty {self.difficulty}", "color": "green"}]
+            return [{"text": f"Difficulty {self.difficulty}", "color": "salmon"}]
