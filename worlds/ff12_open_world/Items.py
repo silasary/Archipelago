@@ -5106,6 +5106,216 @@ item_data_table: Dict[str, FF12OpenWorldItemData] = {
         classification=ItemClassification.progression,
         category="Key"
     ),
+    "Hint Message 1": FF12OpenWorldItemData(
+        code=33025,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 2": FF12OpenWorldItemData(
+        code=33026,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 3": FF12OpenWorldItemData(
+        code=33027,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 4": FF12OpenWorldItemData(
+        code=33028,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 5": FF12OpenWorldItemData(
+        code=33029,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 6": FF12OpenWorldItemData(
+        code=33030,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 7": FF12OpenWorldItemData(
+        code=33031,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 8": FF12OpenWorldItemData(
+        code=33032,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 9": FF12OpenWorldItemData(
+        code=33033,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 10": FF12OpenWorldItemData(
+        code=33034,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 11": FF12OpenWorldItemData(
+        code=33035,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 12": FF12OpenWorldItemData(
+        code=33036,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 13": FF12OpenWorldItemData(
+        code=33037,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 14": FF12OpenWorldItemData(
+        code=33038,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 15": FF12OpenWorldItemData(
+        code=33039,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 16": FF12OpenWorldItemData(
+        code=33040,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 17": FF12OpenWorldItemData(
+        code=33041,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 18": FF12OpenWorldItemData(
+        code=33042,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 19": FF12OpenWorldItemData(
+        code=33043,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 20": FF12OpenWorldItemData(
+        code=33044,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 21": FF12OpenWorldItemData(
+        code=33045,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 22": FF12OpenWorldItemData(
+        code=33046,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 23": FF12OpenWorldItemData(
+        code=33047,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 24": FF12OpenWorldItemData(
+        code=33048,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 25": FF12OpenWorldItemData(
+        code=33049,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 26": FF12OpenWorldItemData(
+        code=33050,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 27": FF12OpenWorldItemData(
+        code=33051,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 28": FF12OpenWorldItemData(
+        code=33052,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 29": FF12OpenWorldItemData(
+        code=33053,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 30": FF12OpenWorldItemData(
+        code=33054,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 31": FF12OpenWorldItemData(
+        code=33055,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 32": FF12OpenWorldItemData(
+        code=33056,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 33": FF12OpenWorldItemData(
+        code=33057,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 34": FF12OpenWorldItemData(
+        code=33058,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
+    "Hint Message 35": FF12OpenWorldItemData(
+        code=33059,
+        classification=ItemClassification.progression,
+        category="Key",
+        traits=["APOnly"]
+    ),
     "Belias": FF12OpenWorldItemData(
         code=49171,
         classification=ItemClassification.progression,
