@@ -115,7 +115,7 @@ class FF12OpenWorldWorld(World):
         item_pool: List[FF12OpenWorldItem] = []
         progression_items = [name for name, data in item_data_table.items()
                              if data.classification & ItemClassification.progression and
-                             "APOnly" not in data.traits and
+                             "Ignore" not in data.traits and
                              name != "Writ of Transit"]
         if self.options.bahamut_unlock == "random_location":
             progression_items.append("Writ of Transit")
