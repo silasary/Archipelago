@@ -112,7 +112,7 @@ class FF12OpenWorldWorld(World):
         progression_items = [name for name, data in item_data_table.items()
                              if data.classification & ItemClassification.progression and
                              name != "Writ of Transit"]
-        if self.options.bahamut_unlock == "random_location":
+        if self.options.bahamut_unlock in ["random_location", "max_sphere"]:
             progression_items.append("Writ of Transit")
 
         for name in progression_items:
@@ -135,7 +135,7 @@ class FF12OpenWorldWorld(World):
                           if location.name not in event_data_table.keys()])
 
         filler_count = non_events - len(item_pool)
-        if self.options.bahamut_unlock != "random_location":
+        if self.options.bahamut_unlock not in ["random_location", "max_sphere"]:
             filler_count -= 1
 
         # Add filler items to the pool
@@ -566,6 +566,24 @@ class FF12OpenWorldWorld(World):
                 self.options.allow_seitengrat = options["allow_seitengrat"]
                 self.options.allow_advanced_chocobo_routes = options.get("allow_advanced_chocobo_routes", 1)
                 self.options.bahamut_unlock = options["bahamut_unlock"]
+
+
+    def post_fill(self):
+        writ = next(i for i in self.multiworld.itempool if i.player == self.player and i.name == "Writ of Transit")
+        writ_loc = writ.location
+        for sphere in reversed(list(self.multiworld.get_spheres())):
+            locs = [loc for loc in sphere if not loc.is_event and not loc.advancement]
+            if not locs:
+                continue
+            self.random.shuffle(locs)
+            candidate = locs[0]
+            removed_item = candidate.item
+            candidate.item = None
+            removed_item.location = writ_loc
+            writ.location = None
+            writ_loc.item = removed_item
+            candidate.place_locked_item(writ)
+            break
 
     def get_item_display(self, loc) -> str:
         if loc.item is None:

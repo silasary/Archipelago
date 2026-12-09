@@ -108,6 +108,7 @@ class BahamutUnlock(Choice):
     option_defeat_yiazmat = 4
     option_defeat_omega = 5
     option_random_location = 6
+    option_max_sphere = 7
     default = 0
 
 
