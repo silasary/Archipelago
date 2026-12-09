@@ -285,6 +285,7 @@ class FF12OpenWorldContext(CommonContext):
             asyncio.create_task(self.send_msgs([{"cmd": "GetDataPackage", "games": ["Final Fantasy 12 Open World"]}]))
             self.ff12slotdata = args['slot_data']
             self.locations_checked = set(args["checked_locations"])
+            self.scouts_checked = set()
 
         if cmd in {"ReceivedItems"}:
             self.find_game()
@@ -1043,6 +1044,27 @@ class FF12OpenWorldContext(CommonContext):
                 self.disconnect_game()
             logger.info(e)
 
+    async def check_hints(self):
+        if not self.ff12slotdata:
+            return
+        scouts = self.ff12slotdata.get("moogle_hints", [])
+        if not scouts:
+            return
+        hint_messages = [hm for hm in item_data_table.keys() if hm.startswith("Hint Message")]
+        for i, hint_item in enumerate(hint_messages):
+            scout = scouts[i] if i < len(scouts) else None
+            if scout is None:
+                continue
+            if i in self.scouts_checked:
+                continue
+            obtained = self.inventory_has(hint_item)
+            if obtained:
+                await self.send_msgs([{"cmd": "CreateHints", "player": scout[0], "locations": [scout[1]]}])
+                self.scouts_checked.add(i)
+                pass
+            pass
+        pass
+
     def make_gui(self):
         """Import kivy UI system and start running it as self.ui_task."""
         ui = super().make_gui()
@@ -1063,6 +1085,7 @@ async def ff12_watcher(ctx: FF12OpenWorldContext):
                 await ctx.update_game_state_cache()
                 await ctx.ff12_check_locations()
                 await ctx.give_items()
+                await ctx.check_hints()
             elif not ctx.ff12connected and ctx.server_connected:
                 ctx.ff12 = None
                 last_check = time.time()
