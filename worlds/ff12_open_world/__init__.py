@@ -569,21 +569,22 @@ class FF12OpenWorldWorld(World):
 
 
     def post_fill(self):
-        writ = next(i for i in self.multiworld.itempool if i.player == self.player and i.name == "Writ of Transit")
-        writ_loc = writ.location
-        for sphere in reversed(list(self.multiworld.get_spheres())):
-            locs = [loc for loc in sphere if not loc.is_event and not loc.advancement]
-            if not locs:
-                continue
-            self.random.shuffle(locs)
-            candidate = locs[0]
-            removed_item = candidate.item
-            candidate.item = None
-            removed_item.location = writ_loc
-            writ.location = None
-            writ_loc.item = removed_item
-            candidate.place_locked_item(writ)
-            break
+        if self.options.bahamut_unlock == "max_sphere":
+            writ = next(i for i in self.multiworld.itempool if i.player == self.player and i.name == "Writ of Transit")
+            writ_loc = writ.location
+            for sphere in reversed(list(self.multiworld.get_spheres())):
+                locs = [loc for loc in sphere if not loc.is_event and not loc.advancement]
+                if not locs:
+                    continue
+                self.random.shuffle(locs)
+                candidate = locs[0]
+                removed_item = candidate.item
+                candidate.item = None
+                removed_item.location = writ_loc
+                writ.location = None
+                writ_loc.item = removed_item
+                candidate.place_locked_item(writ)
+                break
 
     def get_item_display(self, loc) -> str:
         if loc.item is None:
