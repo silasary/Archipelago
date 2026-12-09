@@ -1061,9 +1061,6 @@ class FF12OpenWorldContext(CommonContext):
             if obtained:
                 await self.send_msgs([{"cmd": "CreateHints", "player": scout[0], "locations": [scout[1]]}])
                 self.scouts_checked.add(i)
-                pass
-            pass
-        pass
 
     def make_gui(self):
         """Import kivy UI system and start running it as self.ui_task."""
