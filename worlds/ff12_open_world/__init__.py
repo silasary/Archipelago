@@ -208,7 +208,7 @@ class FF12OpenWorldWorld(World):
             treasure_names,
             k=min(self.options.treasure_count.value, len(treasure_names)))
 
-        self.selected_treasures = [loc for loc in locations_to_add]        
+        self.selected_treasures = [loc for loc in locations_to_add]
 
         # Add first index reward locations.
         reward_names = [name for name, data in location_data_table.items()
@@ -224,16 +224,16 @@ class FF12OpenWorldWorld(World):
 
         secondary_reward_names = [name for name, data in location_data_table.items()
                                   if data.type == "reward" and data.secondary_index > 0]
-        
+
         # Add half of the secondary reward locations randomly.
         secondary_added = self.multiworld.random.sample(secondary_reward_names,
                                                         k=len(secondary_reward_names) // 2)
         locations_to_add += secondary_added
-        
+
         # Add enough non excluded secondary reward locations to meet at least progression + useful item counts.
         remaining_non_excluded_secondary = [name for name in secondary_reward_names
                                if name not in locations_to_add and
-                               self.get_loc_classification(name) != LocationProgressType.EXCLUDED]                        
+                               self.get_loc_classification(name) != LocationProgressType.EXCLUDED]
         secondary_needed = 0
         for _, data in item_data_table.items():
             if data.classification & (ItemClassification.progression | ItemClassification.useful):
@@ -570,20 +570,31 @@ class FF12OpenWorldWorld(World):
 
     def post_fill(self):
         if self.options.bahamut_unlock == "max_sphere":
-            writ = next(i for i in self.multiworld.itempool if i.player == self.player and i.name == "Writ of Transit")
+            from Fill import swap_location_item
+
+            writ = next((i for i in self.multiworld.itempool if i.player == self.player and i.name == "Writ of Transit"), None)
+            if writ is None:
+                raise RuntimeError("Writ of Transit not found in item pool")
             writ_loc = writ.location
+            if writ_loc is None:
+                # I can't see someone setting goal to max_sphere and then using start_inventory_from_pool on it, but just in case...
+                return
+
+            all_state = self.multiworld.get_all_state()
+
+            def is_valid_candidate(loc: Location) -> bool:
+                if loc.is_event or loc.advancement or loc.locked:
+                    return False
+                return loc.can_fill(all_state, writ)
+
             for sphere in reversed(list(self.multiworld.get_spheres())):
-                locs = [loc for loc in sphere if not loc.is_event and not loc.advancement]
+                locs = sorted(loc for loc in sphere if is_valid_candidate(loc))
                 if not locs:
                     continue
                 self.random.shuffle(locs)
                 candidate = locs[0]
-                removed_item = candidate.item
-                candidate.item = None
-                removed_item.location = writ_loc
-                writ.location = None
-                writ_loc.item = removed_item
-                candidate.place_locked_item(writ)
+                swap_location_item(candidate, writ_loc)
+                candidate.locked = True
                 break
 
     def get_item_display(self, loc) -> str:
