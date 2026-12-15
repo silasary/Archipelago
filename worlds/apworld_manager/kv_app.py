@@ -298,7 +298,7 @@ def launch(*launch_args: str):
         for file in os.scandir(player_files_path):
             fname = file.name
             if file.is_file() and not fname.startswith(".") and not fname.lower().endswith(".ini") and \
-                    os.path.join(player_files_path, fname) not in {s.meta_file_path, s.weights_file_path}:
+                    os.path.join(player_files_path, fname) not in {s.generator.meta_file_path, s.generator.weights_file_path}:
                 path = os.path.join(player_files_path, fname)
                 docs.extend(read_weights_yamls(path))
 
