@@ -1,6 +1,9 @@
-
+import os
 import sys
+
+import settings
 from CommonClient import get_base_parser
+from Generate import read_weights_yamls
 from Utils import gui_enabled
 from .world_manager import SortStages, install_world, refresh_apworld_table, repositories
 
@@ -284,12 +287,6 @@ def launch(*launch_args: str):
 
     if args.install_from_yamls:
         assert not args.install, "install from yamls used alongside an --install world, rerun with only one of those enabled"
-
-        import os
-
-        from Generate import read_weights_yamls
-        import settings
-
         s = settings.get_settings()
 
         player_files_path = s.generator.player_files_path
@@ -304,10 +301,15 @@ def launch(*launch_args: str):
 
         games = [doc["game"] for doc in docs if isinstance(doc["game"], str)]
         games += [game for doc in docs if isinstance(doc["game"], dict) for game in doc["game"].keys()]
-        games = sorted(set(games))
 
-        print(f"installing apworlds for games: {games}")
-        args.install = games
+        if games:
+            games = sorted(set(games))
+
+            print(f"installing apworlds for games: {games}")
+            args.install = games
+        else:
+            print("no worlds found")
+            return
 
     if args.install:
         for world_name in args.install:
