@@ -269,6 +269,8 @@ def launch(*launch_args: str):
 
     parser.add_argument("--update-all", action="store_true", help="Run in non-GUI mode to just install/update worlds then exit")
     parser.add_argument("--install", nargs="+", help="Install/update a world by name and then exit.")
+    parser.add_argument("--install_from_yamls", action="store_true",
+        help="Reads all potential games from your current Players folder and installs the latest version and then exit.")
 
     args, rest = parser.parse_known_args(launch_args)
 
@@ -280,6 +282,33 @@ def launch(*launch_args: str):
         repositories.cleanup_downloads()
         return
 
+    if args.install_from_yamls:
+        assert not args.install, "install from yamls used alongside an --install world, rerun with only one of those enabled"
+
+        import os
+
+        from Generate import read_weights_yamls
+        import settings
+
+        s = settings.get_settings()
+
+        player_files_path = s.generator.player_files_path
+
+        docs = []
+        for file in os.scandir(player_files_path):
+            fname = file.name
+            if file.is_file() and not fname.startswith(".") and not fname.lower().endswith(".ini") and \
+                    os.path.join(player_files_path, fname) not in {s.meta_file_path, s.weights_file_path}:
+                path = os.path.join(player_files_path, fname)
+                docs.extend(read_weights_yamls(path))
+
+        games = [doc["game"] for doc in docs if isinstance(doc["game"], str)]
+        games += [game for doc in docs if isinstance(doc["game"], dict) for game in doc["game"].keys()]
+        games = sorted(set(games))
+
+        print(f"installing apworlds for games: {games}")
+        args.install = games
+
     if args.install:
         for world_name in args.install:
             world = next((world for world in apworlds if world['title'].lower() == world_name.lower() or world['id'].lower() == world_name.lower()), None)
@@ -289,6 +318,9 @@ def launch(*launch_args: str):
                 print(f"Installing/updating {world['title']} to version {world['latest_version'].world_version}...")
                 install_world(world)
         return
+
+
+
 
     if gui_enabled:
         launch_kivy(apworlds)
