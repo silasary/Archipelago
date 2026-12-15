@@ -321,9 +321,6 @@ def launch(*launch_args: str):
                 install_world(world)
         return
 
-
-
-
     if gui_enabled:
         launch_kivy(apworlds)
     elif not args.update_all and not args.install:
