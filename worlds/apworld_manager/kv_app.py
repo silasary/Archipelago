@@ -286,7 +286,8 @@ def launch(*launch_args: str):
         return
 
     if args.install_from_yamls:
-        assert not args.install, "install from yamls used alongside an --install world, rerun with only one of those enabled"
+        if args.install:
+            raise Exception("install from yamls used alongside an --install world, rerun with only one of those enabled")
         s = settings.get_settings()
 
         player_files_path = s.generator.player_files_path
