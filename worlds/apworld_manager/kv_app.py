@@ -1,6 +1,9 @@
-
+import os
 import sys
+
+import settings
 from CommonClient import get_base_parser
+from Generate import read_weights_yamls
 from Utils import gui_enabled
 from .world_manager import SortStages, install_world, refresh_apworld_table, repositories
 
@@ -269,6 +272,8 @@ def launch(*launch_args: str):
 
     parser.add_argument("--update-all", action="store_true", help="Run in non-GUI mode to just install/update worlds then exit")
     parser.add_argument("--install", nargs="+", help="Install/update a world by name and then exit.")
+    parser.add_argument("--install_from_yamls", action="store_true",
+        help="Reads all potential games from your current Players folder and installs the latest version and then exit.")
 
     args, rest = parser.parse_known_args(launch_args)
 
@@ -279,6 +284,33 @@ def launch(*launch_args: str):
                 install_world(world)
         repositories.cleanup_downloads()
         return
+
+    if args.install_from_yamls:
+        if args.install:
+            raise Exception("install from yamls used alongside an --install world, rerun with only one of those enabled")
+        s = settings.get_settings()
+
+        player_files_path = s.generator.player_files_path
+
+        docs = []
+        for file in os.scandir(player_files_path):
+            fname = file.name
+            if file.is_file() and not fname.startswith(".") and not fname.lower().endswith(".ini") and \
+                    os.path.join(player_files_path, fname) not in {s.generator.meta_file_path, s.generator.weights_file_path}:
+                path = os.path.join(player_files_path, fname)
+                docs.extend(read_weights_yamls(path))
+
+        games = [doc["game"] for doc in docs if isinstance(doc["game"], str)]
+        games += [game for doc in docs if isinstance(doc["game"], dict) for game in doc["game"].keys()]
+
+        if games:
+            games = sorted(set(games))
+
+            print(f"installing apworlds for games: {games}")
+            args.install = games
+        else:
+            print("no worlds found")
+            return
 
     if args.install:
         for world_name in args.install:
