@@ -1,7 +1,7 @@
 {
     "game": "APWorld Manager",
-    "world_version": "0.0.26",
+    "world_version": "0.0.27",
     "changelog": [
-        "* More error handling when a repo has invalid data."
+        "* Added --install_from_yamls command line argument to install/update all worlds mentioned in a yaml in your Players folder"
     ]
 }
