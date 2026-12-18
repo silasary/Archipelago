@@ -293,6 +293,9 @@ def launch(*launch_args: str):
         player_files_path = s.generator.player_files_path
 
         docs = []
+        if not os.path.exists(player_files_path):
+            os.makedirs(player_files_path, exist_ok=True)
+
         for file in os.scandir(player_files_path):
             fname = file.name
             if file.is_file() and not fname.startswith(".") and not fname.lower().endswith(".ini") and \
