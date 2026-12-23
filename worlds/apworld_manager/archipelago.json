@@ -1,7 +1,7 @@
 {
     "game": "APWorld Manager",
-    "world_version": "0.0.27",
+    "world_version": "0.0.28",
     "changelog": [
-        "* Added --install_from_yamls command line argument to install/update all worlds mentioned in a yaml in your Players folder"
+        "* Respect prerelease setting for worlds that haven't been installed yet"
     ]
 }
