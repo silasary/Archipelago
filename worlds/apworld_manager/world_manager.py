@@ -648,11 +648,15 @@ def populate_available_worlds(installed) -> list[WorldInfo]:
 
     show_after_dark = RepoWorld.settings.show_after_dark
     show_manuals = RepoWorld.settings.show_manuals
+    offer_prerelease = RepoWorld.settings.show_prereleases
 
     for world in sorted(repositories.all_known_package_ids):
         if world in installed:
             continue
         remote = repositories.packages_by_id_version.get(world)
+        if not offer_prerelease:
+            remote = {k:v for k,v in remote.items() if not v.is_prerelease}
+
         if not remote:
             continue
         highest_remote_version = sorted(remote.values(), key=lambda x: x.version_tuple)[-1]
